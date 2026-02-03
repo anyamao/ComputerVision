@@ -1,6 +1,10 @@
 import cv2 as cv
+import numpy as np
+from rescale import rescaleFrame
 
-img = cv.imread("large.jpg")
+
+img = cv.imread("/mnt/c/Users/Vika/Downloads/catimg.jpg")
+
 # video = cv.VideoCapture("path_to_video")
 
 """
@@ -18,30 +22,21 @@ if video is not None:
 
     video.release()
     cv.destroyAllWindows()
+
 """
 
 
-def rescaleFrame(frame):
-    difference = float(frame.shape[1] / frame.shape[0])
-    width = frame.shape[0]
-    height = frame.shape[1]
-
-    print(width)
-    print(height)
-    print()
-    for i in range(1000000):
-        width = int(frame.shape[0] * (i / 100))
-        height = int(width / difference)
-        if width * height > 200000 and width * height < 300000:
-            break
-
-    print(width)
-    print(height)
-    dimensions = (width, height)
-    return cv.resize(frame, dimensions, interpolation=cv.INTER_AREA)
-
-
 rescaled_img = rescaleFrame(img)
+
+
+# thats how you can paint an image green
+# rescaled_img[0:100] = 0, 255, 0
+
+# thats how you draw a rectangle
+# cv.rectangle(rescaled_img, (0, 0), (250, 50), (0, 255, 0), thickness=2)
+
+cv.putText(rescaled_img, "cat!", (0, 255), cv.FONT_HERSHEY_COMPLEX, 1.0(0, 255, 0), 2)
+
 
 cv.imshow("cat", rescaled_img)
 
