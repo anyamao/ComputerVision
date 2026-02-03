@@ -6,8 +6,8 @@ def rescaleFrame(frame):
     width = frame.shape[0]
     height = frame.shape[1]
 
-    print(width)
-    print(height)
+    # print(width)
+    # print(height)
     print()
     for i in range(1000000):
         width = int(frame.shape[0] * (i / 100))
@@ -15,7 +15,7 @@ def rescaleFrame(frame):
         if width * height > 200000 and width * height < 300000:
             break
 
-    print(width)
-    print(height)
+    # print(width)
+    # print(height)
     dimensions = (width, height)
     return cv.resize(frame, dimensions, interpolation=cv.INTER_AREA)
